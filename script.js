@@ -1,21 +1,48 @@
 const pointsHumanDisplay = document.getElementById("points_human");
 const pointsComputerDisplay = document.getElementById("points_computer");
 const messageDisplay = document.getElementById("result_message");
-const startButton = document.getElementById("start_button");
+//*Buttons//*
+const rockButton = document.getElementById("rock");
+const paperButton = document.getElementById("paper");
+const scissorsButton = document.getElementById("scissors");
+
 
 
 let humanScore = 0;
 let computerScore = 0;
 let resultMessage;
 
-startButton.addEventListener("click", ()=> {
-    const computerChoice = getComputerChoice() 
-    const humanChoice = getHumanChoice()
+function playGame(humanChoice) {
+
+    //*Spiel beenden, falls Score =5 
+     if (humanScore >= 5 || computerScore >=5) {
+        return
+    }
+
+    const computerChoice = getComputerChoice();
+   
+
     playRound(humanChoice, computerChoice);
-    pointsHumanDisplay.innerHTML = `Human: ${humanScore}`;
-    pointsComputerDisplay.innerHTML = `Computer: ${computerScore}`;
-    messageDisplay.innerHTML = resultMessage;
-});
+
+    pointsHumanDisplay.textContent = `Human: ${humanScore}`;
+    pointsComputerDisplay.textContent = `Computer: ${computerScore}`;
+    messageDisplay.textContent = resultMessage;
+
+    if (humanScore ===5) {
+        messageDisplay.textContent = "Human gewinnt. Next Time, Sasuke";
+        rockButton.disabled = true;
+        paperButton.disabled = true;
+        scissorsButton.disabled = true;
+    }
+
+    if (computerScore ===5) {
+        messageDisplay.textContent = "Computer gewinnt. SIE KLAUEN UNSERE JOOOOBS!!!"
+        rockButton.disabled = true;
+        paperButton.disabled = true;
+        scissorsButton.disabled = true;
+    }
+}
+
 
 function getComputerChoice() {
     let random = Math.random();
@@ -23,13 +50,6 @@ function getComputerChoice() {
     if (random < 0.66) return "paper";
     return "scissors";
 }
-
-
-function getHumanChoice() {
-    let choice = prompt("Rock, Paper or Scissors?");
-    return choice.toLowerCase();
-}
-
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
@@ -45,11 +65,24 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === "paper" && computerChoice === "rock") ||
         (humanChoice === "scissors" && computerChoice === "paper")
     ) {
-        resultMessage = `${humanChoice} schägt ${computerChoice}. Wow, das war fast gut!`;
+        resultMessage = `${humanChoice} schlägt ${computerChoice}. Wow, das war fast gut!`;
         humanScore++;
     } else {
        resultMessage = `${computerChoice} schlägt ${humanChoice}. Peinliche Leistung, Kleiner!`;
         computerScore++;
     }
-}
+    }
 
+    //*Event Listener -> Bei Aktion X passiert Y*//
+    rockButton.addEventListener("click", () => {
+        playGame("rock");
+    });
+
+    paperButton.addEventListener("click", () => {
+        playGame("paper");
+    })
+
+    scissorsButton.addEventListener ("click", () => {
+        playGame("scissors")
+    
+    })
