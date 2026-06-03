@@ -5,6 +5,7 @@ const messageDisplay = document.getElementById("result_message");
 const rockButton = document.getElementById("rock");
 const paperButton = document.getElementById("paper");
 const scissorsButton = document.getElementById("scissors");
+const restartButton = document.getElementById("restart");
 
 
 
@@ -12,8 +13,24 @@ let humanScore = 0;
 let computerScore = 0;
 let resultMessage;
 
-function playGame(humanChoice) {
 
+function restartGame() {
+    humanScore = 0;
+    computerScore = 0;
+    gameOver = false
+
+    pointsHumanDisplay.textContent = "Human: 0";
+    pointsComputerDisplay.textContent = "Computer: 0";
+
+    rockButton.disabled = false;
+    paperButton.disabled = false;
+    scissorsButton.disabled = false;
+
+    restartButton.style.display ="none";
+}
+
+
+function playGame(humanChoice) {
     //*Spiel beenden, falls Score =5 
      if (humanScore >= 5 || computerScore >=5) {
         return
@@ -30,16 +47,23 @@ function playGame(humanChoice) {
 
     if (humanScore ===5) {
         messageDisplay.textContent = "Human gewinnt. Next Time, Sasuke";
+
         rockButton.disabled = true;
         paperButton.disabled = true;
         scissorsButton.disabled = true;
+        restartButton.style.display ="block";
+        return;
     }
 
     if (computerScore ===5) {
         messageDisplay.textContent = "Computer gewinnt. SIE KLAUEN UNSERE JOOOOBS!!!"
+
         rockButton.disabled = true;
         paperButton.disabled = true;
         scissorsButton.disabled = true;
+
+        restartButton.style.display ="block";
+        return;
     }
 }
 
@@ -86,3 +110,5 @@ function playRound(humanChoice, computerChoice) {
         playGame("scissors")
     
     })
+
+    restartButton.addEventListener("click", restartGame);
